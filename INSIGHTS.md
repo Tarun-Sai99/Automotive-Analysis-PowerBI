@@ -6,7 +6,7 @@ Findings from the Power BI report (`Automotive_Analysis.pbix`) on 9,223 cleaned 
 
 1. **The typical car is cheaper than the average suggests.** The median listing is 9,500 while the average is 15,702. A small number of luxury cars (126 listings over 100K) pull the average up, so the median is the fairer "typical price".
 2. **Age is the strongest price driver in the data.** 2014-2016 models average about 47K, almost four times the 2006-2010 average of about 12.5K. Price correlates more with model year (+0.39) than with mileage (-0.33).
-3. **Premium German brands dominate both volume and value.** Volkswagen (899), Mercedes-Benz (831) and BMW (661) are the three most listed brands. Mercedes-Benz listings average 29,757, about 90% above the market.
+3. **German brands dominate the market.** Volkswagen (899), Mercedes-Benz (831) and BMW (661) are the three most listed brands. Volkswagen is the mass-market volume leader (18% below the market average), while Mercedes-Benz listings average 29,757, about 90% above the market.
 4. **Drivetrain and body type split the market into two tiers.** Full-drive (4x4) cars average about 32K, 3.6 times the front-drive average of about 8.8K. Crossovers are the priciest common body type.
 
 ## Market overview
