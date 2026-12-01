@@ -31,6 +31,15 @@ table car_ad
 			RETURN DIVIDE(ThisYearPrice - PrevYearPrice, PrevYearPrice)
 		formatString: +0.0%;-0.0%;0.0%
 
+	measure 'Price vs Market %' = DIVIDE([Avg Price], CALCULATE([Avg Price], ALL(car_ad))) - 1
+		formatString: +0%;-0%;0%
+
+	measure 'Registered %' = DIVIDE(CALCULATE([Total Listings], car_ad[registration] = "yes"), [Total Listings])
+		formatString: 0.0%
+
+	measure 'Brand Rank' = IF(HASONEVALUE(car_ad[car]), RANKX(ALL(car_ad[car]), [Total Listings]))
+		formatString: 0
+
 	column car
 		dataType: string
 		lineageTag: 0e0a30c5-7c95-4da5-8ba7-2b30223d9f21

@@ -27,7 +27,7 @@ An end-to-end data analysis project on a car sale advertisements dataset, built 
 | 2 | Outlier handling, data model, core DAX measures | Done |
 | 3 | Overview dashboard: KPIs, price distribution, listings by body type and brand | Done |
 | 4 | Trend analysis: price vs year, mileage vs price, engine type breakdown | Done |
-| 5 | Brand and segment deep dive with slicers | Planned |
+| 5 | Brand and segment deep dive with slicers | Done |
 | 6 | Polish: formatting, tooltips, bookmarks, drill-through, mobile layout | Planned |
 | 7 | Final review, insights write-up, publish | Planned |
 
@@ -68,6 +68,19 @@ The **Trends** page looks at what drives price.
 - **Listings by engine type** (donut) and **price by engine type** (columns): petrol is the most common (46%), diesel lists highest (avg about 18.6K), and gas (LPG) cars are the cheapest (avg about 9.5K).
 - **Visual-level filter**: the time charts use an advanced filter `year >= 1990`, because pre-1990 listings are too few to plot meaningfully.
 - **New measures**: `Avg Engine Volume` and `Price vs 1 Year Older %`, which introduces DAX **variables** (`VAR` / `RETURN`) and `REMOVEFILTERS`. See [MEASURES.md](MEASURES.md).
+
+## Day 5: Brand & Segment Deep Dive page
+
+An interactive page for exploring any slice of the market.
+
+- **Slicers**: Brand, Body type and Engine type (dropdowns) and Model year (range slider). Every visual on the page responds to them.
+- **KPI cards**: Total Listings, Avg Price, **Avg Price vs Whole Market** and **Registered Listings %**.
+- **Models table**: brand, model, listings, average and median price, average mileage and engine volume, sorted by listings. With no filters, the Mercedes-Benz E-Class (186 listings) is the most listed model.
+- **Price by drive type**: full (4x4) drive cars average about 32K versus about 9K for front-drive cars. 491 listings with an unknown drive type are excluded with a visual-level filter.
+- **Average price of the 15 most-listed brands**: Top N filter on listings, sorted by price, with the brand's rank in the tooltip.
+- **New measures**: `Price vs Market %` (`ALL` ignores the slicers to get the market baseline), `Registered %` (`CALCULATE` with a filter argument) and `Brand Rank` (`RANKX`). See [MEASURES.md](MEASURES.md).
+
+Try it: pick **BMW** in the Brand slicer and the "vs Whole Market" card shows how much of a premium BMW listings carry over the average car.
 
 ## Files
 
