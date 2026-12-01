@@ -23,6 +23,7 @@ RETURN DIVIDE(ThisYearPrice - PrevYearPrice, PrevYearPrice)
 | Price vs Market % | `Price vs Market % = DIVIDE([Avg Price], CALCULATE([Avg Price], ALL(car_ad))) - 1` | How much more or less the current selection costs than the whole market (Day 5) |
 | Registered % | `Registered % = DIVIDE(CALCULATE([Total Listings], car_ad[registration] = "yes"), [Total Listings])` | Share of listings that are registered (Day 5) |
 | Brand Rank | `Brand Rank = IF(HASONEVALUE(car_ad[car]), RANKX(ALL(car_ad[car]), [Total Listings]))` | A brand's rank by number of listings, 1 = most listed (Day 5) |
+| Selected Brand | `Selected Brand = SELECTEDVALUE(car_ad[car], "All brands")` | Dynamic title text on the Brand Detail drill-through and tooltip pages (Day 6) |
 
 ## Calculated columns
 
@@ -40,6 +41,7 @@ RETURN DIVIDE(ThisYearPrice - PrevYearPrice, PrevYearPrice)
 - **`REMOVEFILTERS(car_ad[year])`** clears the axis filter for year so `CALCULATE` can apply its own filter (`year = CurrentYear - 1`).
 - **`CALCULATE` with a filter argument** (`car_ad[registration] = "yes"`) changes the filter context for just that calculation, so `Registered %` is "registered listings / all listings" for whatever is selected.
 - **`RANKX(ALL(car_ad[car]), [Total Listings])`** ranks the current brand against *all* brands. `ALL` matters: without it, the brand on the row would only be ranked against itself and always be 1. `HASONEVALUE` returns blank in totals, where a rank makes no sense.
+- **`SELECTEDVALUE(column, alternate)`** returns the value when exactly one is in the current filter context, and the alternate text otherwise. On a drill-through page the brand is filtered to one value, so the title reads "BMW"; with no filter it falls back to "All brands".
 - **`DIVIDE`** is used instead of `/` because it returns blank instead of an error when the denominator is 0.
 
 - **Measures vs columns:** measures are calculated on the fly for whatever filters are active (a slicer, a clicked bar), so `Total Listings` recounts automatically when you filter to one brand.

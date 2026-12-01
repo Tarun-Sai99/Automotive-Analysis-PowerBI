@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9ecbcc023d436f7164b6",
+  "displayName": "Brand Detail",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "type": "Drillthrough",
+  "pageBinding": {
+    "name": "d9458c4efd14ce9d1ce9",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "037f50f3771d3de88cb9",
+        "boundFilter": "884fcc5d4bde57b06994",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "car_ad"
+              }
+            },
+            "Property": "car"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "884fcc5d4bde57b06994",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "car_ad"
+              }
+            },
+            "Property": "car"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

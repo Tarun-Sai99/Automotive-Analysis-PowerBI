@@ -23,6 +23,7 @@ table car_ad
 
 	measure 'Avg Engine Volume' = AVERAGE(car_ad[engV])
 		formatString: 0.00
+		lineageTag: 0f4b19cd-1a6a-4f51-8b57-f3db8909af4b
 
 	measure 'Price vs 1 Year Older %' =
 			VAR CurrentYear = MAX(car_ad[year])
@@ -30,15 +31,22 @@ table car_ad
 			VAR PrevYearPrice = CALCULATE([Avg Price], REMOVEFILTERS(car_ad[year]), car_ad[year] = CurrentYear - 1)
 			RETURN DIVIDE(ThisYearPrice - PrevYearPrice, PrevYearPrice)
 		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 03b780fb-62bc-488b-a6eb-6ec8bf5acf79
 
 	measure 'Price vs Market %' = DIVIDE([Avg Price], CALCULATE([Avg Price], ALL(car_ad))) - 1
 		formatString: +0%;-0%;0%
+		lineageTag: cf9f4ced-01bd-414b-a32c-78c161e47555
 
 	measure 'Registered %' = DIVIDE(CALCULATE([Total Listings], car_ad[registration] = "yes"), [Total Listings])
 		formatString: 0.0%
+		lineageTag: 1cd97476-7091-4e26-846c-bb35740315f5
 
 	measure 'Brand Rank' = IF(HASONEVALUE(car_ad[car]), RANKX(ALL(car_ad[car]), [Total Listings]))
 		formatString: 0
+		lineageTag: e96ad17f-8ba7-490c-bd1c-2e6901cc0164
+
+	measure 'Selected Brand' = SELECTEDVALUE(car_ad[car], "All brands")
+		lineageTag: 6d723f8a-cd28-4e7c-9993-6f9be5886e09
 
 	column car
 		dataType: string
@@ -142,15 +150,16 @@ table car_ad
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\Users\tarun\Downloads\car_ad.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  Source = Csv.Document(File.Contents("C:\Users\tarun\Downloads\car_ad.csv"), [Delimiter = ",", Columns = 10, Encoding = 1251, QuoteStyle = QuoteStyle.None]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"car", type text}, {"price", type number}, {"body", type text}, {"mileage", Int64.Type}, {"engV", type text}, {"engType", type text}, {"registration", type text}, {"year", Int64.Type}, {"model", type text}, {"drive", type text}}, "en-US"),
 				  #"Replaced value" = Table.ReplaceValue(#"Changed column type", "NA", "", Replacer.ReplaceText, {"engV"}),
 				  #"Changed column type 1" = Table.TransformColumnTypes(#"Replaced value", {{"engV", type number}}),
 				  #"Removed duplicates" = Table.Distinct(#"Changed column type 1", {"car", "price", "body", "mileage", "engV", "engType", "registration", "year", "model", "drive"}),
-				  #"Removed zero prices" = Table.SelectRows(#"Removed duplicates", each [price] <> 0)
+				  #"Removed zero prices" = Table.SelectRows(#"Removed duplicates", each [price] <> 0),
+				  #"Translated model names" = Table.TransformColumns(#"Removed zero prices", {{"model", each Text.Trim(Text.Replace(Text.Replace(Text.Replace(_, "пасс.", "(passenger)"), "груз.", "(cargo)"), "груз", "(cargo)")), type text}, {"car", each Text.Replace(_, "ЛUAZ", "LUAZ"), type text}})
 				in
-				  #"Removed zero prices"
+				  #"Translated model names"
 
 	annotation PBI_ResultType = Table
 

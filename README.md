@@ -28,7 +28,7 @@ An end-to-end data analysis project on a car sale advertisements dataset, built 
 | 3 | Overview dashboard: KPIs, price distribution, listings by body type and brand | Done |
 | 4 | Trend analysis: price vs year, mileage vs price, engine type breakdown | Done |
 | 5 | Brand and segment deep dive with slicers | Done |
-| 6 | Polish: formatting, tooltips, bookmarks, drill-through, mobile layout | Planned |
+| 6 | Polish: theme, report page tooltip, drill-through, mobile layout | Done |
 | 7 | Final review, insights write-up, publish | Planned |
 
 ## Day 1: Data import and cleaning
@@ -82,10 +82,31 @@ An interactive page for exploring any slice of the market.
 
 Try it: pick **BMW** in the Brand slicer and the "vs Whole Market" card shows how much of a premium BMW listings carry over the average car.
 
+## Day 6: Polish
+
+- **Custom theme** (`AutomotiveTheme.json`): one colour palette (blue, navy, orange), a light grey page background, rounded white cards with a soft shadow, and consistent padding. A theme styles every visual at once, so new visuals match automatically instead of being formatted one by one.
+- **Report page tooltip** ("Brand Tooltip", 480x270, hidden in view mode): hovering a brand bar on the Overview or Brand pages shows a mini report card for that brand (listings, rank, average and median price, premium vs market) instead of the default one-line tooltip.
+- **Drill-through page** ("Brand Detail"): right-click any brand and choose **Drill through > Brand Detail** to open a page filtered to that brand, with its price trend by year, engine mix, body types and model table. A back button returns to the page you came from. The page title uses the `Selected Brand` measure (`SELECTEDVALUE`), so it always names the brand being shown.
+- **Mobile layout**: the Overview, Trends and Brand pages have a phone layout (stacked KPI cards, then charts), so the report is readable in the Power BI mobile app.
+- **Fixed garbled model names**: the CSV is encoded in Windows-1251 (Cyrillic), so a few Ukrainian model suffixes showed as unreadable characters. The import now uses `Encoding=1251`, and a Power Query step translates the suffixes ("пасс." to "(passenger)", "груз." to "(cargo)"). The row count is unchanged at 9,223.
+
+### Screenshots
+
+| Overview | Trends |
+|---|---|
+| ![Overview](docs/screenshots/01_overview.jpg) | ![Trends](docs/screenshots/02_trends.jpg) |
+| **Brand Deep Dive** | **Brand Detail (drill-through, BMW)** |
+| ![Brand Deep Dive](docs/screenshots/03_brand_deep_dive.jpg) | ![Brand Detail](docs/screenshots/04_brand_detail_drillthrough.jpg) |
+
+Report page tooltip on hover:
+
+![Tooltip](docs/screenshots/05_report_page_tooltip.jpg)
+
 ## Files
 
 - `Automotive_Analysis.pbix`: the Power BI report (open with Power BI Desktop)
 - `MEASURES.md`: DAX measure definitions and notes
+- `docs/screenshots/`: screenshots of each report page
 - `pbip/`: the same report saved as a Power BI Project (PBIP). The model is stored as TMDL and each visual as JSON, so changes are readable in Git diffs.
 
 ## Tools
