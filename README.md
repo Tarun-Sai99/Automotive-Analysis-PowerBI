@@ -1,6 +1,39 @@
 # Automotive Analysis using Power BI
 
-An end-to-end data analysis project on a car sale advertisements dataset, built in Power BI Desktop as a Data Analyst portfolio project.
+An end-to-end data analysis project on 9,000+ used-car sale listings, built in Power BI Desktop as a Data Analyst portfolio project: data cleaning in Power Query, a DAX measure layer, and a four-page interactive report.
+
+![Overview page](docs/screenshots/01_overview.jpg)
+
+## Key findings
+
+- The **median** listing price is 9,500 while the **average** is 15,702: prices are heavily right-skewed by a small luxury segment.
+- **Model year** drives price more than mileage: 2014-2016 cars average about 47K vs about 12.5K for 2006-2010.
+- **Mercedes-Benz** listings average about 90% above the market, and full-drive cars cost 3.6x front-drive cars.
+
+Full write-up: [INSIGHTS.md](INSIGHTS.md). Report as PDF: [docs/Automotive_Analysis_Report.pdf](docs/Automotive_Analysis_Report.pdf).
+
+## Skills demonstrated
+
+- **Power Query (M):** type fixes, null handling, full-row deduplication, outlier filtering, file encoding fix, text translation step
+- **DAX:** `CALCULATE`, `ALL` / `REMOVEFILTERS`, `VAR` / `RETURN`, `RANKX`, `SELECTEDVALUE`, `DIVIDE`, `MEDIAN`, calculated columns with `SWITCH(TRUE())`
+- **Report design:** KPI cards, Top N and advanced visual filters, slicers, custom theme, report page tooltip, drill-through, mobile layout
+- **Version control:** report saved as a Power BI Project (PBIP) so every visual and measure is diffable in Git
+
+## How to open
+
+1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows).
+2. Open `Automotive_Analysis.pbix`, or open `pbip/Automotive_Analysis.pbip` for the project version.
+3. The data source path points to `car_ad.csv`. If prompted, go to **Transform data > Data source settings** and point it at your copy of the CSV.
+
+## Report pages
+
+| Page | What it answers |
+|---|---|
+| Overview | What does the market look like? KPIs, price bands, body types, top brands |
+| Trends | What drives price? Model year, mileage, engine type |
+| Brand Deep Dive | Slice by brand, body, engine and year; models table; drive types |
+| Brand Detail | Drill-through for a single brand |
+| Brand Tooltip | Hover card for any brand |
 
 ## Dataset
 
@@ -29,7 +62,7 @@ An end-to-end data analysis project on a car sale advertisements dataset, built 
 | 4 | Trend analysis: price vs year, mileage vs price, engine type breakdown | Done |
 | 5 | Brand and segment deep dive with slicers | Done |
 | 6 | Polish: theme, report page tooltip, drill-through, mobile layout | Done |
-| 7 | Final review, insights write-up, publish | Planned |
+| 7 | Final review, insights write-up, PDF export | Done |
 
 ## Day 1: Data import and cleaning
 
@@ -102,10 +135,19 @@ Report page tooltip on hover:
 
 ![Tooltip](docs/screenshots/05_report_page_tooltip.jpg)
 
+## Day 7: Final review and insights
+
+- Reviewed every page with and without filters, and checked the key numbers in the report against an independent calculation in Python (pandas), which matched.
+- Wrote up the findings and recommendations in [INSIGHTS.md](INSIGHTS.md).
+- Exported the report pages to [a PDF](docs/Automotive_Analysis_Report.pdf) for reviewers without Power BI.
+- Tidied the README: summary, key findings, skills, how to open, and page guide at the top.
+
 ## Files
 
 - `Automotive_Analysis.pbix`: the Power BI report (open with Power BI Desktop)
 - `MEASURES.md`: DAX measure definitions and notes
+- `INSIGHTS.md`: findings and recommendations
+- `docs/Automotive_Analysis_Report.pdf`: PDF of the report pages
 - `docs/screenshots/`: screenshots of each report page
 - `pbip/`: the same report saved as a Power BI Project (PBIP). The model is stored as TMDL and each visual as JSON, so changes are readable in Git diffs.
 
