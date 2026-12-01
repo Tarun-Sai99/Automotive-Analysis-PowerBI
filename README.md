@@ -26,7 +26,7 @@ An end-to-end data analysis project on a car sale advertisements dataset, built 
 | 1 | Import CSV and clean data in Power Query | Done |
 | 2 | Outlier handling, data model, core DAX measures | Done |
 | 3 | Overview dashboard: KPIs, price distribution, listings by body type and brand | Done |
-| 4 | Trend analysis: price vs year, mileage vs price, engine type breakdown | Planned |
+| 4 | Trend analysis: price vs year, mileage vs price, engine type breakdown | Done |
 | 5 | Brand and segment deep dive with slicers | Planned |
 | 6 | Polish: formatting, tooltips, bookmarks, drill-through, mobile layout | Planned |
 | 7 | Final review, insights write-up, publish | Planned |
@@ -57,6 +57,17 @@ The first report page, **Overview**, answers "what does this market look like?" 
 - **New measures**: `Median Price` and `% of Listings` (uses `CALCULATE` + `ALL` to compare against the whole market). See [MEASURES.md](MEASURES.md).
 
 Key takeaway: the median listing costs 9,500 while the average is 15,702. Prices are right-skewed, so the median is the more honest "typical price".
+
+## Day 4: Trends page
+
+The **Trends** page looks at what drives price.
+
+- **Average and median price by model year** (line chart, 1990-2016, continuous axis). Prices climb slowly until about 2010 and then steeply: 2014-2016 cars average about 47K versus about 12K for 2006-2010 models. The tooltip also shows `Price vs 1 Year Older %`.
+- **Listings by model year** (column chart): the market is dominated by 2005-2013 cars, with a peak around 2008.
+- **Mileage vs price** (scatter chart, top 50 models by listings via a Top N filter): each bubble is a model, sized by listing count. Higher-mileage models cluster at lower prices (price/mileage correlation about -0.33 at the listing level).
+- **Listings by engine type** (donut) and **price by engine type** (columns): petrol is the most common (46%), diesel lists highest (avg about 18.6K), and gas (LPG) cars are the cheapest (avg about 9.5K).
+- **Visual-level filter**: the time charts use an advanced filter `year >= 1990`, because pre-1990 listings are too few to plot meaningfully.
+- **New measures**: `Avg Engine Volume` and `Price vs 1 Year Older %`, which introduces DAX **variables** (`VAR` / `RETURN`) and `REMOVEFILTERS`. See [MEASURES.md](MEASURES.md).
 
 ## Files
 

@@ -21,6 +21,16 @@ table car_ad
 		formatString: 0.0%
 		lineageTag: 81006011-2d53-44cc-8410-625359235603
 
+	measure 'Avg Engine Volume' = AVERAGE(car_ad[engV])
+		formatString: 0.00
+
+	measure 'Price vs 1 Year Older %' =
+			VAR CurrentYear = MAX(car_ad[year])
+			VAR ThisYearPrice = [Avg Price]
+			VAR PrevYearPrice = CALCULATE([Avg Price], REMOVEFILTERS(car_ad[year]), car_ad[year] = CurrentYear - 1)
+			RETURN DIVIDE(ThisYearPrice - PrevYearPrice, PrevYearPrice)
+		formatString: +0.0%;-0.0%;0.0%
+
 	column car
 		dataType: string
 		lineageTag: 0e0a30c5-7c95-4da5-8ba7-2b30223d9f21

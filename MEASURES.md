@@ -9,6 +9,17 @@ All measures live in the `car_ad` table.
 | Avg Mileage | `Avg Mileage = AVERAGE(car_ad[mileage])` | Average mileage (in thousands of km) |
 | Median Price | `Median Price = MEDIAN(car_ad[price])` | Middle listing price, robust to a few very expensive cars (Day 3) |
 | % of Listings | `% of Listings = DIVIDE([Total Listings], CALCULATE([Total Listings], ALL(car_ad)))` | Share of all listings in the current filter context (Day 3) |
+| Avg Engine Volume | `Avg Engine Volume = AVERAGE(car_ad[engV])` | Average engine size in litres; blanks (former "NA") are ignored (Day 4) |
+| Price vs 1 Year Older % | see below | How much more (or less) cars of this model year cost than cars one year older (Day 4) |
+
+```dax
+Price vs 1 Year Older % =
+VAR CurrentYear = MAX(car_ad[year])
+VAR ThisYearPrice = [Avg Price]
+VAR PrevYearPrice =
+    CALCULATE([Avg Price], REMOVEFILTERS(car_ad[year]), car_ad[year] = CurrentYear - 1)
+RETURN DIVIDE(ThisYearPrice - PrevYearPrice, PrevYearPrice)
+```
 
 ## Calculated columns
 
@@ -22,6 +33,8 @@ All measures live in the `car_ad` table.
 - **Measure vs calculated column:** a calculated column is computed once per row at refresh and stored, so it can go on an axis or slicer (Price Band). A measure is computed at query time for the current filters, so it reacts to slicers but can't be an axis.
 - **`SWITCH(TRUE(), ...)`** is the DAX pattern for an if / else-if chain: it returns the result of the first condition that is true.
 - **`CALCULATE` + `ALL`:** `ALL(car_ad)` removes every filter on the table, so `CALCULATE([Total Listings], ALL(car_ad))` is always the grand total (9,223). Dividing by it gives a share of the whole market.
+- **Variables (`VAR` / `RETURN`)** store an intermediate result once, which makes long measures readable and avoids computing the same thing twice. `CurrentYear` is captured *before* `CALCULATE` changes the filter context, which is why it still holds the year on the chart axis.
+- **`REMOVEFILTERS(car_ad[year])`** clears the axis filter for year so `CALCULATE` can apply its own filter (`year = CurrentYear - 1`).
 - **`DIVIDE`** is used instead of `/` because it returns blank instead of an error when the denominator is 0.
 
 - **Measures vs columns:** measures are calculated on the fly for whatever filters are active (a slicer, a clicked bar), so `Total Listings` recounts automatically when you filter to one brand.
