@@ -25,7 +25,7 @@ An end-to-end data analysis project on a car sale advertisements dataset, built 
 |---|---|---|
 | 1 | Import CSV and clean data in Power Query | Done |
 | 2 | Outlier handling, data model, core DAX measures | Done |
-| 3 | Overview dashboard: KPIs, price distribution, listings by body type and brand | Planned |
+| 3 | Overview dashboard: KPIs, price distribution, listings by body type and brand | Done |
 | 4 | Trend analysis: price vs year, mileage vs price, engine type breakdown | Planned |
 | 5 | Brand and segment deep dive with slicers | Planned |
 | 6 | Polish: formatting, tooltips, bookmarks, drill-through, mobile layout | Planned |
@@ -46,10 +46,23 @@ An end-to-end data analysis project on a car sale advertisements dataset, built 
 - **Data model**: a single clean table (`car_ad`), so no relationships are needed at this stage.
 - **DAX measures**: Total Listings, Avg Price and Avg Mileage, checked with card visuals. See [MEASURES.md](MEASURES.md).
 
+## Day 3: Overview dashboard page
+
+The first report page, **Overview**, answers "what does this market look like?" at a glance.
+
+- **KPI cards**: Total Listings (9,223), Avg Price (15,702), Median Price (9,500), Avg Mileage (141K km). Measures now use a `#,0` format string so cards show exact numbers instead of "9K".
+- **Price distribution**: a new calculated column, `Price Band` (Under 5K, 5K-10K, 10K-20K, 20K-50K, 50K-100K, 100K+), plotted as a column chart. A hidden `Price Band Order` column is set as its *Sort by column* so the bands appear in price order, not alphabetical order.
+- **Listings by body type** and **Top 10 brands by listings**: bar charts sorted by `Total Listings`. The brand chart uses a visual-level **Top N filter** (top 10 by Total Listings).
+- **Average vs median price by body type**: shows how skewed prices are. Crossovers average 30K but the median is 20K, because a few luxury SUVs pull the average up.
+- **New measures**: `Median Price` and `% of Listings` (uses `CALCULATE` + `ALL` to compare against the whole market). See [MEASURES.md](MEASURES.md).
+
+Key takeaway: the median listing costs 9,500 while the average is 15,702. Prices are right-skewed, so the median is the more honest "typical price".
+
 ## Files
 
 - `Automotive_Analysis.pbix`: the Power BI report (open with Power BI Desktop)
 - `MEASURES.md`: DAX measure definitions and notes
+- `pbip/`: the same report saved as a Power BI Project (PBIP). The model is stored as TMDL and each visual as JSON, so changes are readable in Git diffs.
 
 ## Tools
 

@@ -1,0 +1,137 @@
+table car_ad
+	lineageTag: 224efdbb-5522-40cb-8942-b75c24dd6cb9
+
+	measure 'Total Listings' = COUNTROWS(car_ad)
+		formatString: #,0
+		lineageTag: ba786c62-0f4b-461c-9d32-baa413206f8b
+
+	measure 'Avg Price' = AVERAGE(car_ad[price])
+		formatString: #,0
+		lineageTag: 420dc6ba-f0ff-4fe3-9df0-4bc8cd9c6d67
+
+	measure 'Avg Mileage' = AVERAGE(car_ad[mileage])
+		formatString: #,0
+		lineageTag: d4373c18-9100-411e-910e-cb88ba02b549
+
+	measure 'Median Price' = MEDIAN(car_ad[price])
+		formatString: #,0
+		lineageTag: f141359e-25d3-4fc5-9fbe-961feca73fb2
+
+	measure '% of Listings' = DIVIDE([Total Listings], CALCULATE([Total Listings], ALL(car_ad)))
+		formatString: 0.0%
+		lineageTag: 81006011-2d53-44cc-8410-625359235603
+
+	column car
+		dataType: string
+		lineageTag: 0e0a30c5-7c95-4da5-8ba7-2b30223d9f21
+		summarizeBy: none
+		sourceColumn: car
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 8201a5cb-a612-47b2-8264-902b7c4d1831
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column body
+		dataType: string
+		lineageTag: a994a94b-33c5-4775-a8f4-ee0e438e8f21
+		summarizeBy: none
+		sourceColumn: body
+
+		annotation SummarizationSetBy = Automatic
+
+	column mileage
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c5f8745-65cb-49a9-9263-8719d760bcc3
+		summarizeBy: sum
+		sourceColumn: mileage
+
+		annotation SummarizationSetBy = Automatic
+
+	column engV
+		dataType: double
+		lineageTag: 17c86f69-068c-48b5-aec0-748fac8990d5
+		summarizeBy: sum
+		sourceColumn: engV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column engType
+		dataType: string
+		lineageTag: de13e06f-1969-4473-8354-9b3fd5a7a710
+		summarizeBy: none
+		sourceColumn: engType
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration
+		dataType: string
+		lineageTag: 94e35823-0093-47e6-8b6d-331a4b3731b1
+		summarizeBy: none
+		sourceColumn: registration
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c7af57b-dea4-4959-9a91-e98f1fbf32a3
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 8df76b2a-372d-491a-b32a-6c8b7157e17f
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column drive
+		dataType: string
+		lineageTag: bb9e7f87-4521-41ef-98db-7831b3882172
+		summarizeBy: none
+		sourceColumn: drive
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Band' = SWITCH(TRUE(), car_ad[price] < 5000, "Under 5K", car_ad[price] < 10000, "5K-10K", car_ad[price] < 20000, "10K-20K", car_ad[price] < 50000, "20K-50K", car_ad[price] < 100000, "50K-100K", "100K+")
+		dataType: string
+		lineageTag: b1651a52-b36f-4ed8-b905-043fb608f8fc
+		summarizeBy: none
+		sortByColumn: 'Price Band Order'
+
+	column 'Price Band Order' = SWITCH(TRUE(), car_ad[price] < 5000, 1, car_ad[price] < 10000, 2, car_ad[price] < 20000, 3, car_ad[price] < 50000, 4, car_ad[price] < 100000, 5, 6)
+		dataType: int64
+		isHidden
+		lineageTag: 3f4c95e2-f2f9-4a75-b696-fce1968cb41b
+		summarizeBy: none
+
+	partition car_ad = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\tarun\Downloads\car_ad.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"car", type text}, {"price", type number}, {"body", type text}, {"mileage", Int64.Type}, {"engV", type text}, {"engType", type text}, {"registration", type text}, {"year", Int64.Type}, {"model", type text}, {"drive", type text}}, "en-US"),
+				  #"Replaced value" = Table.ReplaceValue(#"Changed column type", "NA", "", Replacer.ReplaceText, {"engV"}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Replaced value", {{"engV", type number}}),
+				  #"Removed duplicates" = Table.Distinct(#"Changed column type 1", {"car", "price", "body", "mileage", "engV", "engType", "registration", "year", "model", "drive"}),
+				  #"Removed zero prices" = Table.SelectRows(#"Removed duplicates", each [price] <> 0)
+				in
+				  #"Removed zero prices"
+
+	annotation PBI_ResultType = Table
+
